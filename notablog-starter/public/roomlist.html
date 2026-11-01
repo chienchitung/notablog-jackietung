@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- iOS Safari -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Chrome, Firefox OS and Opera Status Bar Color -->
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
+<link rel="stylesheet" type="text/css"
+  href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.19.0/themes/prism.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="css/theme.css">
+<link rel="stylesheet" type="text/css" href="css/notablog.css">
+<!-- Favicon -->
+<link rel="shortcut icon" href="img/site-icon.png" type="image/png">
+<link rel="icon" href="img/site-icon.png" type="image/png">
+<style>
+  :root {
+    font-size: 18px;
+  }
+</style>
+    <title>RoomList｜跨電商家具收藏與空間採購清單&nbsp;|&nbsp;董建祺 (Jackie Tung)</title>
+    <meta property="og:type" content="blog" />
+    <meta property="og:title" content="RoomList｜跨電商家具收藏與空間採購清單" />
+    
+    <meta name="description" content="此專案將分散在不同電商網站的家具與家飾商品，整合為依空間分類的採購清單，協助使用者從收藏商品、整理需求到估算預算，建立連續的居家採購流程。" />
+    <meta property="og:description" content="此專案將分散在不同電商網站的家具與家飾商品，整合為依空間分類的採購清單，協助使用者從收藏商品、整理需求到估算預算，建立連續的居家採購流程。" />
+     
+    <style>
+      .DateTagBar {
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+
+  <div id="reading-progress-bar"></div>
+  <nav class="Navbar">
+  <div class="Container Navbar__Content">
+    <a href="index.html" class="Navbar__Logo">
+      
+      <img class="Navbar__LogoIcon" src="img/profile-icon.png" alt="Profile" />
+      
+      <span class="Navbar__LogoText">董建祺 (Jackie Tung)</span>
+    </a>
+
+    <button class="Navbar__Toggle" aria-label="Toggle navigation">
+      <span class="Navbar__ToggleIcon"></span>
+    </button>
+
+    <div class="Navbar__Links">
+      <!-- <a href="index.html" class="Navbar__Link Navbar__Link--Active">Home</a> -->
+        
+      
+      <a href="about.html" class="Navbar__Link">關於我</a>
+          
+      
+      <a href="publications.html" class="Navbar__Link">著作</a>
+          
+      
+      <a href="speech.html" class="Navbar__Link">演講</a>
+          
+      
+      <a href="training.html" class="Navbar__Link">課程培訓</a>
+          
+      
+      <a
+        href="https://www.jtdatastoryteller.com/"
+        class="Navbar__Link"
+        target="_blank"
+        rel="noopener noreferrer"
+        >部落格</a
+      >
+          
+      
+      <a href="side-project.html" class="Navbar__Link">作品案例</a>
+                                
+
+      <!-- Mobile Social Icons -->
+      <div class="Navbar__Social">
+        <a
+          href="mailto:jtdatastoryteller@gmail.com"
+          class="Navbar__SocialIcon"
+          title="Email"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            ></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/chien-chi-tung/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="Navbar__SocialIcon"
+          title="LinkedIn"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/chienchitung"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="Navbar__SocialIcon"
+          title="GitHub"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.threads.com/@jt.datastoryteller"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="Navbar__SocialIcon"
+          title="Threads"
+        >
+          <svg width="24" height="24" viewBox="0 0 448 512" fill="currentColor">
+            <path
+              d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8 29.2 14.1 50.6 35.2 61.8 61.4 15.7 36.5 17.2 95.8-30.3 143.2-36.2 36.2-80.3 52.5-142.6 53l-.3 0c-70.2-.5-124.1-24.1-160.4-70.2-32.3-41-48.9-98.1-49.5-169.6l0-.5C17 184.3 33.6 127.2 65.9 86.2 102.2 40.1 156.2 16.5 226.4 16l.3 0c70.3 .5 124.9 24 162.3 69.9 18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4-29.2-35.8-73-54.2-130.5-54.6-57 .5-100.1 18.8-128.2 54.4-26.2 33.3-39.8 81.5-40.3 143.2 .5 61.7 14.1 109.9 40.3 143.3 28 35.6 71.2 53.9 128.2 54.4 51.4-.4 85.4-12.6 113.7-40.9 32.3-32.2 31.7-71.8 21.4-95.9-6.1-14.2-17.1-26-31.9-34.9-3.7 26.9-11.8 48.3-24.7 64.8-17.1 21.8-41.4 33.6-72.7 35.3-23.6 1.3-46.3-4.4-63.9-16-20.8-13.8-33-34.8-34.3-59.3-2.5-48.3 35.7-83 95.2-86.4 21.1-1.2 40.9-.3 59.2 2.8-2.4-14.8-7.3-26.6-14.6-35.2-10-11.7-25.6-17.7-46.2-17.8l-.7 0c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1l.8 0c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2 .1 0zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3 25.6-1.4 54.6-11.4 59.5-73.2-13.2-2.9-27.8-4.4-43.4-4.4-4.8 0-9.6 .1-14.4 .4-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/jt.datastoryteller"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="Navbar__SocialIcon"
+          title="Instagram"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.jtdatastoryteller.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="Navbar__SocialIcon"
+          title="部落格"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 448 511.471"
+            fill="currentColor"
+          >
+            <path
+              d="M0 0h448v62.804H0V0zm0 229.083h448v282.388L223.954 385.808 0 511.471V229.083zm0-114.542h448v62.804H0v-62.804z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .Navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+  }
+
+  .Navbar__Content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .Navbar__Logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 22.5px;
+    color: var(--color-text-default);
+    gap: 12px;
+    position: relative;
+    z-index: 102; /* Ensure logo is above menu overlay if needed */
+  }
+
+  .Navbar__LogoIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .Navbar__Links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .Navbar__Link {
+    text-decoration: none;
+    color: var(--color-text-default-light);
+    font-size: 19px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .Navbar__Link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .Navbar__Link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  .Navbar__Link:hover {
+    color: var(--color-primary);
+  }
+  /* Mobile Social Icons */
+  .Navbar__Social {
+    display: none;
+  }
+
+  .Navbar__SocialIcon {
+    color: var(--color-text-default);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-bg-gray-light);
+    border: 2px solid var(--color-border);
+  }
+
+  .Navbar__SocialIcon:hover {
+    color: white;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: scale(1.1);
+  }
+
+  .Navbar__SocialIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+  /* Hamburger Toggle */
+  .Navbar__Toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 102;
+  }
+
+  .Navbar__ToggleIcon {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text-default);
+    position: relative;
+    transition: background-color 0.3s;
+  }
+
+  .Navbar__ToggleIcon::before,
+  .Navbar__ToggleIcon::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text-default);
+    transition: transform 0.3s, top 0.3s;
+    left: 0;
+  }
+
+  .Navbar__ToggleIcon::before {
+    top: -8px;
+  }
+  .Navbar__ToggleIcon::after {
+    top: 8px;
+  }
+
+  /* Active Toggle State (X shape) */
+  .Navbar__Toggle--Active .Navbar__ToggleIcon {
+    background-color: transparent;
+  }
+  .Navbar__Toggle--Active .Navbar__ToggleIcon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .Navbar__Toggle--Active .Navbar__ToggleIcon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Mobile Responsive Styles */
+  @media (max-width: 768px) {
+    .Navbar__Toggle {
+      display: block;
+    }
+
+    .Navbar__Links {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      padding: 80px 40px 60px;
+      z-index: 101;
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .Navbar__Links--Active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .Navbar__Link {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-text-default);
+      text-align: center;
+    }
+
+    .Navbar__Social {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  /* Keep six social icons on one row on small phones */
+  @media (max-width: 374px) {
+    .Navbar__Social {
+      gap: 10px;
+    }
+
+    .Navbar__SocialIcon {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.Navbar__Toggle')
+    const links = document.querySelector('.Navbar__Links')
+
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('Navbar__Toggle--Active')
+        links.classList.toggle('Navbar__Links--Active')
+
+        // Prevent body scroll when menu is open
+        if (links.classList.contains('Navbar__Links--Active')) {
+          document.body.style.overflow = 'hidden'
+        } else {
+          document.body.style.overflow = ''
+        }
+      })
+
+      // Close menu when a link is clicked
+      links.querySelectorAll('.Navbar__Link').forEach(link => {
+        link.addEventListener('click', () => {
+          toggle.classList.remove('Navbar__Toggle--Active')
+          links.classList.remove('Navbar__Links--Active')
+          document.body.style.overflow = ''
+        })
+      })
+    }
+  })
+</script>
+
+
+  <div class="Container GlobalLayout">
+    <article class="Post">
+      <header class="Post__Header">
+        <!-- Cover image removed to avoid duplication with content images. 
+             If you want to restore it, uncomment the following block.
+        
+        -->
+
+        <h1 class="Post__Title">RoomList｜跨電商家具收藏與空間採購清單</h1>
+
+        
+      </header>
+
+      <div class="Post__Content"><article id="https://www.notion.so/40b34b4293698082bc86cd463a6c623e" class="PageRoot"><h2 id="https://www.notion.so/40b34b429369808ea4cedd1753abcbd6" class="ColorfulBlock ColorfulBlock--ColorDefault Heading Heading--2"><a class="Anchor" href="#https://www.notion.so/40b34b429369808ea4cedd1753abcbd6"><svg width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a><span class="SemanticStringArray"><span class="SemanticString">問題痛點</span></span></h2><div id="https://www.notion.so/40b34b42936980669a07f174b85b7941" class="ColorfulBlock ColorfulBlock--ColorDefault Text"><p class="Text__Content"><span class="SemanticStringArray"><span class="SemanticString">規劃居家空間時，使用者往往會在不同電商網站尋找家具。各平台的收藏清單彼此獨立，商品資訊也容易分散在瀏覽器分頁、截圖與筆記中，需要另外整理才能比較與討論。</span></span></p></div><div id="https://www.notion.so/40b34b42936980fab039f7d194a75196" class="ColorfulBlock ColorfulBlock--ColorDefault Text"><p class="Text__Content"><span class="SemanticStringArray"><span class="SemanticString">當採購範圍涵蓋客廳、臥室與書房等不同空間時，還需要手動分類商品、記錄數量與加總價格，才能掌握各空間的預算及整體支出。</span></span></p></div><h2 id="https://www.notion.so/40b34b42936980cda140c81d71dc9fd7" class="ColorfulBlock ColorfulBlock--ColorDefault Heading Heading--2"><a class="Anchor" href="#https://www.notion.so/40b34b42936980cda140c81d71dc9fd7"><svg width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a><span class="SemanticStringArray"><span class="SemanticString">解決方案</span></span></h2><div id="https://www.notion.so/40b34b429369809a9c03e5b41760fad8" class="ColorfulBlock ColorfulBlock--ColorDefault Text"><p class="Text__Content"><span class="SemanticStringArray"><span class="SemanticString">我開發 RoomList Chrome 擴充功能，讓使用者在瀏覽支援的電商網站時，直接將商品加入共用採購清單，並建立產品介紹網站，說明功能、操作方式與資料保存機制。</span></span></p></div><ul class="BulletedListWrapper"><li id="https://www.notion.so/40b34b4293698000bca2d612182ec4b0" class="BulletedList"><span class="SemanticStringArray"><span class="SemanticString"><strong class="SemanticString__Fragment SemanticString__Fragment--Bold">跨電商商品收藏：</strong></span><span class="SemanticString">整合 IKEA、宜得利、momo、PChome 等網站的商品，保留商品名稱、價格、來源與原始連結，方便後續比較及返回購買。</span></span></li><li id="https://www.notion.so/40b34b4293698076b890e8e583ce2295" class="BulletedList"><span class="SemanticStringArray"><span class="SemanticString"><strong class="SemanticString__Fragment SemanticString__Fragment--Bold">依空間整理需求：</strong></span><span class="SemanticString">將商品分配至客廳、臥室、書房或自訂空間，讓家具選購與實際空間需求建立對應。</span></span></li><li id="https://www.notion.so/40b34b42936980bdbff1cbf6b557be6f" class="BulletedList"><span class="SemanticStringArray"><span class="SemanticString"><strong class="SemanticString__Fragment SemanticString__Fragment--Bold">採購預算估算：</strong></span><span class="SemanticString">依商品價格與數量，自動計算各空間小計及清單總額，協助使用者調整採購組合。</span></span></li><li id="https://www.notion.so/40b34b429369807ca170e60ea39a48b2" class="BulletedList"><span class="SemanticStringArray"><span class="SemanticString"><strong class="SemanticString__Fragment SemanticString__Fragment--Bold">清單匯出與分享：</strong></span><span class="SemanticString">支援匯出 PDF，或透過 Email 帶入清單內容，方便與家人或設計師討論。</span></span></li><li id="https://www.notion.so/40b34b429369800eb128cf82f562c68e" class="BulletedList"><span class="SemanticStringArray"><span class="SemanticString"><strong class="SemanticString__Fragment SemanticString__Fragment--Bold">瀏覽器本機保存：</strong></span><span class="SemanticString">商品清單與設定保存在使用者的瀏覽器中，不傳送至開發者伺服器。</span></span></li></ul><div id="https://www.notion.so/40b34b42936980ea9f70cbb71ae039f6" class="Image Image--PageWidth"><figure><a href="assets/notion/40b34b42-9369-80ea-9f70-cbb71ae039f6-28555f88-a801-47f9-b4c0-32d9d6bc4a2d-image.png"><img loading="lazy" decoding="async" src="assets/notion/40b34b42-9369-80ea-9f70-cbb71ae039f6-28555f88-a801-47f9-b4c0-32d9d6bc4a2d-image.png" style="width:100%"/></a><figcaption><span class="SemanticStringArray"></span></figcaption></figure></div><h2 id="https://www.notion.so/40b34b42936980008800f15b9563d9d1" class="ColorfulBlock ColorfulBlock--ColorDefault Heading Heading--2"><a class="Anchor" href="#https://www.notion.so/40b34b42936980008800f15b9563d9d1"><svg width="16" height="16" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path></svg></a><span class="SemanticStringArray"><span class="SemanticString">專案價值</span></span></h2><div id="https://www.notion.so/40b34b429369809cabe3fff074a983d1" class="ColorfulBlock ColorfulBlock--ColorDefault Text"><p class="Text__Content"><span class="SemanticStringArray"><span class="SemanticString">這個專案將跨網站的商品探索，轉化為可整理、可估算與可分享的採購流程，減少使用者在不同工具之間重複記錄的負擔。</span></span></p></div><div id="https://www.notion.so/40b34b42936980fc87d9ed0b5e63dbf3" class="ColorfulBlock ColorfulBlock--ColorDefault Text"><p class="Text__Content"><span class="SemanticStringArray"><span class="SemanticString">透過 RoomList，我實作了跨網站商品資訊擷取、瀏覽器擴充功能與產品介紹網站，練習從具體的生活需求出發，將功能設計、操作體驗與產品溝通整合成可使用的工具。</span></span></p></div></article></div>
+    </article>
+
+    <!-- 浮動目錄 -->
+    <aside class="TOC" id="toc">
+      <button class="TOC__Close" id="tocClose" aria-label="隱藏目錄">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M12 4L4 12M4 4L12 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <div class="TOC__Header">
+        <h3 class="TOC__Title">目錄</h3>
+        <button class="TOC__Toggle" id="tocToggle" aria-label="切換目錄">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M6 8L10 12L14 8"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+      <nav class="TOC__Nav" id="tocNav">
+        <!-- 目錄項目將由 JavaScript 動態生成 -->
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Newsletter Subscription -->
+  <section class="NewsletterSection">
+    <div class="Container">
+      <div class="Newsletter__Content">
+        <h2 class="Newsletter__Title">訂閱電子報</h2>
+        <p class="Newsletter__Subtitle">
+          獲取最新數據洞察、 AI 應用與職涯發展的深度內容
+        </p>
+        <div class="Newsletter__Embed">
+          <iframe
+            src="https://www.jtdatastoryteller.com/embed"
+            width="480"
+            height="320"
+            style="border: 1px solid #eee; background: white"
+            frameborder="0"
+            scrolling="no"
+            title="Newsletter Subscription"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="Container">
+    <footer class="Footer">
+  <div class="Container">
+    <button
+      onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+      class="ScrollTopBtn"
+      aria-label="Scroll to top"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <div class="Footer__Main">
+      <!-- Brand Section -->
+      <div class="Footer__Brand">
+        <h3 class="Footer__Logo">Jackie Tung</h3>
+        <p class="Footer__Desc">
+          Data Analyst & AI Builder<br />用數據洞察驅動商業成長
+        </p>
+        <div class="Footer__Social">
+          <a
+            href="mailto:jtdatastoryteller@gmail.com"
+            class="SocialIcon"
+            title="Email"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              ></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/chien-chi-tung/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="SocialIcon"
+            title="LinkedIn"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/chienchitung"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="SocialIcon"
+            title="GitHub"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://www.threads.com/@jt.datastoryteller"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="SocialIcon"
+            title="Threads"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 448 512"
+              fill="currentColor"
+            >
+              <path
+                d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8 29.2 14.1 50.6 35.2 61.8 61.4 15.7 36.5 17.2 95.8-30.3 143.2-36.2 36.2-80.3 52.5-142.6 53l-.3 0c-70.2-.5-124.1-24.1-160.4-70.2-32.3-41-48.9-98.1-49.5-169.6l0-.5C17 184.3 33.6 127.2 65.9 86.2 102.2 40.1 156.2 16.5 226.4 16l.3 0c70.3 .5 124.9 24 162.3 69.9 18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4-29.2-35.8-73-54.2-130.5-54.6-57 .5-100.1 18.8-128.2 54.4-26.2 33.3-39.8 81.5-40.3 143.2 .5 61.7 14.1 109.9 40.3 143.3 28 35.6 71.2 53.9 128.2 54.4 51.4-.4 85.4-12.6 113.7-40.9 32.3-32.2 31.7-71.8 21.4-95.9-6.1-14.2-17.1-26-31.9-34.9-3.7 26.9-11.8 48.3-24.7 64.8-17.1 21.8-41.4 33.6-72.7 35.3-23.6 1.3-46.3-4.4-63.9-16-20.8-13.8-33-34.8-34.3-59.3-2.5-48.3 35.7-83 95.2-86.4 21.1-1.2 40.9-.3 59.2 2.8-2.4-14.8-7.3-26.6-14.6-35.2-10-11.7-25.6-17.7-46.2-17.8l-.7 0c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1l.8 0c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2 .1 0zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3 25.6-1.4 54.6-11.4 59.5-73.2-13.2-2.9-27.8-4.4-43.4-4.4-4.8 0-9.6 .1-14.4 .4-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/jt.datastoryteller"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="SocialIcon"
+            title="Instagram"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://www.jtdatastoryteller.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="SocialIcon"
+            title="Substack 部落格"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 448 511.471"
+              fill="currentColor"
+              shape-rendering="geometricPrecision"
+              text-rendering="geometricPrecision"
+              image-rendering="optimizeQuality"
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+            >
+              <path
+                d="M0 0h448v62.804H0V0zm0 229.083h448v282.388L223.954 385.808 0 511.471V229.083zm0-114.542h448v62.804H0v-62.804z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links Section -->
+      <div class="Footer__Nav">
+        <div class="Footer__NavLinks">
+           
+          <a href="about.html" class="Footer__Link">關於我</a>
+            
+          <a href="publications.html" class="Footer__Link">著作</a>
+            
+          <a href="speech.html" class="Footer__Link">演講</a>
+            
+          <a href="training.html" class="Footer__Link">課程培訓</a>
+            
+          <a href="https://www.jtdatastoryteller.com/" class="Footer__Link">部落格</a>
+            
+          <a href="side-project.html" class="Footer__Link">作品案例</a>
+                                   
+        </div>
+      </div>
+    </div>
+
+    <div class="Footer__Divider"></div>
+
+    <div class="Footer__Bottom">
+      <div class="Footer__Copyright">
+        &copy; 2026 董建祺 Chien-Chi (Jackie) Tung. All Rights Reserved.
+      </div>
+      <div class="Footer__Meta">
+        <a href="/privacy-policy.html">隱私權政策與使用條款</a>
+        <span class="Dot">·</span>
+        <span class="Attribution"
+          >Powered by
+          <a
+            href="https://github.com/dragonman225/notablog"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Notablog</a
+          ></span
+        >
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .Footer {
+    padding: 60px 0 30px;
+    background-color: var(--color-bg-light);
+    border-top: 1px solid var(--color-border);
+    margin-top: 80px;
+  }
+
+  .Footer__Main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  /* Brand Section */
+  .Footer__Brand {
+    max-width: 400px;
+  }
+
+  .Footer__Logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 0 0 12px;
+  }
+
+  .Footer__Desc {
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .Footer__Social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .SocialIcon {
+    color: var(--color-text-gray);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--color-border);
+  }
+
+  .SocialIcon:hover {
+    color: white;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .SocialIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Navigation Links */
+  .Footer__NavLinks {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .Footer__Link {
+    color: var(--color-text-default);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .Footer__Link:hover {
+    color: var(--color-primary);
+  }
+
+  /* Bottom Bar */
+  .Footer__Divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin-bottom: 30px;
+    opacity: 0.6;
+  }
+
+  .Footer__Bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: var(--color-text-gray);
+  }
+
+  .Footer__Meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .Footer__Meta a,
+  .Footer__Copyright a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .Footer__Meta a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .Dot {
+    opacity: 0.5;
+  }
+
+  /* Scroll Top Btn */
+  .ScrollTopBtn {
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    color: var(--color-text-default);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .ScrollTopBtn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    color: var(--color-primary);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .Footer__Main {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .Footer__Social {
+      justify-content: center;
+    }
+
+    .Footer__NavLinks {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .Footer__Bottom {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+    }
+  }
+</style>
+
+  </div>
+
+  <!-- 重新開啟目錄按鈕（固定在視窗右側） -->
+  <button class="TOC__Trigger" id="tocTrigger" aria-label="顯示目錄">
+    <span class="TOC__Trigger__Text">目錄</span>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const containers = document.querySelectorAll('.Post__Content')
+
+      containers.forEach(container => {
+        const links = container.querySelectorAll('a')
+        links.forEach(link => {
+          const images = link.querySelectorAll('img')
+          if (images.length === 1 && link.textContent.trim() === '') {
+            link.replaceWith(images[0])
+          }
+        })
+
+        const codeBlocks = container.querySelectorAll('pre')
+        codeBlocks.forEach(pre => {
+          if (pre.querySelector('.CopyButton')) return
+
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'CopyButton'
+          button.textContent = 'Copy'
+
+          button.addEventListener('click', async () => {
+            const codeElement = pre.querySelector('code')
+            const text = codeElement ? codeElement.innerText : pre.innerText
+
+            try {
+              await navigator.clipboard.writeText(text.trimEnd())
+              button.textContent = 'Copied'
+            } catch (error) {
+              const textarea = document.createElement('textarea')
+              textarea.value = text
+              textarea.setAttribute('readonly', '')
+              textarea.style.position = 'absolute'
+              textarea.style.left = '-9999px'
+              document.body.appendChild(textarea)
+              textarea.select()
+              document.execCommand('copy')
+              document.body.removeChild(textarea)
+              button.textContent = 'Copied'
+            }
+
+            window.setTimeout(() => {
+              button.textContent = 'Copy'
+            }, 1500)
+          })
+
+          pre.classList.add('has-copy-button')
+          pre.appendChild(button)
+        })
+      })
+    })
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop =
+        document.documentElement.scrollTop || document.body.scrollTop
+      const scrollHeight =
+        document.documentElement.scrollHeight || document.body.scrollHeight
+      const clientHeight =
+        document.documentElement.clientHeight || document.body.clientHeight
+
+      const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100
+      const progressBar = document.getElementById('reading-progress-bar')
+      if (progressBar) {
+        progressBar.style.width = scrolled + '%'
+      }
+    })
+  </script>
+
+  <style>
+    #reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background-color: var(--color-primary);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    .Post {
+      margin-top: 60px;
+      margin-bottom: 80px;
+    }
+
+    /* 桌面版：为文章添加右侧边距，避免被目录遮蔽 */
+    @media (min-width: 1200px) {
+      .Post {
+        margin-right: 150px;
+        padding-right: 16px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body.toc-hidden .Post {
+        margin-right: 0;
+        padding-right: 0;
+      }
+    }
+
+    .Post__Header {
+      margin-bottom: 48px;
+    }
+
+    .Post__CoverWrapper {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    /* When there's a cover, wrapper has positioning context */
+    .Post__CoverWrapper:has(.Post__Cover) {
+      margin-bottom: 64px; /* Extra space for overlapping icon */
+    }
+
+    .Post__Cover {
+      border-radius: 12px;
+      overflow: hidden;
+      width: 100%;
+      height: 300px;
+    }
+
+    .Post__Cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Icon without cover - static positioning */
+    .Post__Icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 24px;
+    }
+
+    /* Icon with cover - absolute positioning */
+    .Post__CoverWrapper:has(.Post__Cover) .Post__Icon {
+      position: absolute;
+      bottom: -40px;
+      left: 32px;
+      margin-bottom: 0;
+    }
+
+    .Post__Icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .Post__Title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-text-default);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .Post__Meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .Post__Date {
+      color: var(--color-text-gray);
+      font-size: 0.95rem;
+    }
+
+    .Post__Tags {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Container for the post content - The "White Box" */
+    .Post__Content {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--color-text-default);
+      background-color: #ffffff;
+      padding: 48px;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      /* Better CJK text handling */
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Ensure paragraphs flow naturally */
+    .Post__Content p,
+    .Post__Content .Text__Content {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Paragraph Spacing (Synced with Profile) */
+    .Post__Content p {
+      margin-bottom: 16px;
+    }
+
+    /* Protect Callout and Blockquote from Paragraph Spacing */
+    .Post__Content .Callout p,
+    .Post__Content blockquote p {
+      margin-bottom: 0;
+    }
+
+    /* Responsive adjustments for the card */
+    @media (max-width: 768px) {
+      .Post__Content {
+        padding: 24px;
+        border-radius: 12px;
+      }
+    }
+
+    /* Adjustments for Notion Content */
+    .Post__Content img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .Post__Content pre.has-copy-button {
+      position: relative;
+      padding-top: 2.5rem;
+    }
+
+    .Post__Content .CopyButton {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--color-text-default);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .Post__Content .CopyButton:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .Post__Content h1,
+    .Post__Content h2,
+    .Post__Content h3 {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    /* First heading should have no top margin */
+    .Post__Content h1:first-child,
+    .Post__Content h2:first-child,
+    .Post__Content h3:first-child {
+      margin-top: 0;
+    }
+
+    /* Blockquotes as Highlights (Matching Profile) */
+    .Post__Content blockquote {
+      background: var(--color-bg-light, #f8f9fa);
+      border-left: 4px solid var(--color-primary, #2c3e50);
+      margin: 24px 0;
+      padding: 16px 24px;
+      border-radius: 0 8px 8px 0;
+      font-style: normal;
+    }
+
+    /* Reduce spacing between heading and blockquote */
+    .Post__Content h1 + blockquote,
+    .Post__Content h2 + blockquote,
+    .Post__Content h3 + blockquote {
+      margin-top: 12px;
+    }
+
+    /* ========== 浮動目錄樣式 ========== */
+    .TOC {
+      position: fixed;
+      top: 120px;
+      right: max(24px, calc((100vw - var(--max-width)) / 2 - 280px));
+      width: 260px;
+      max-height: calc(100vh - 160px);
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 100;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .TOC.hidden {
+      opacity: 0;
+      transform: translateX(100%);
+      pointer-events: none;
+    }
+
+    /* 關閉按鈕 */
+    .TOC__Close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--color-text-gray);
+      transition: all 0.2s;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.6;
+      z-index: 10;
+    }
+
+    .TOC__Close:hover {
+      background: var(--color-hover);
+      color: var(--color-text-default);
+      opacity: 1;
+    }
+
+    /* 重新開啟目錄按鈕 - 側邊欄設計 */
+    .TOC__Trigger {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      background: #ffffff;
+      border: none;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      width: auto;
+      min-width: 80px;
+      height: 50px;
+      padding: 0 16px;
+      display: none;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #1f2937;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, width 0.2s ease;
+      z-index: 999;
+    }
+
+    .TOC__Trigger.visible {
+      display: flex;
+    }
+
+    .TOC__Trigger:hover {
+      box-shadow: -6px 6px 32px rgba(0, 0, 0, 0.2);
+      transform: translateY(-50%) translateX(-4px);
+      background: #f9fafb;
+    }
+
+    .TOC__Trigger:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .TOC__Trigger__Text {
+      display: block;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .TOC__Trigger svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    .TOC__Header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .TOC__Title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-text-default);
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .TOC__Toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--color-text-gray);
+      transition: all 0.2s;
+      border-radius: 4px;
+    }
+
+    .TOC__Toggle:hover {
+      background: var(--color-hover);
+      color: var(--color-text-default);
+    }
+
+    .TOC__Toggle svg {
+      transition: transform 0.3s;
+    }
+
+    .TOC.collapsed .TOC__Toggle svg {
+      transform: rotate(-90deg);
+    }
+
+    .TOC__Nav {
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-height: calc(100vh - 240px);
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+
+    .TOC__Nav::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .TOC__Nav::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .TOC__Nav::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 2px;
+    }
+
+    .TOC__Nav::-webkit-scrollbar-thumb:hover {
+      background: #9ca3af;
+    }
+
+    /* 目录打开时的过渡动画 */
+    @media (min-width: 1200px) {
+      .TOC {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+
+    .TOC__Item {
+      display: block;
+      padding: 6px 0 6px 12px;
+      color: var(--color-text-gray);
+      text-decoration: none;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-left: 2px solid transparent;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .TOC__Item:hover {
+      color: var(--color-primary);
+      border-left-color: var(--color-primary);
+      background: rgba(37, 99, 235, 0.04);
+    }
+
+    .TOC__Item.active {
+      color: var(--color-primary);
+      font-weight: 600;
+      border-left-color: var(--color-primary);
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    /* 標題層級縮進 */
+    .TOC__Item[data-level='2'] {
+      padding-left: 12px;
+    }
+
+    .TOC__Item[data-level='3'] {
+      padding-left: 24px;
+      font-size: 0.8125rem;
+    }
+
+    .TOC__Item[data-level='4'],
+    .TOC__Item[data-level='5'],
+    .TOC__Item[data-level='6'] {
+      padding-left: 36px;
+      font-size: 0.75rem;
+    }
+
+    /* 大螢幕優化 */
+    @media (min-width: 1440px) {
+      .TOC {
+        right: max(48px, calc((100vw - var(--max-width)) / 2 - 320px));
+        width: 280px;
+      }
+    }
+
+    /* 中型螢幕和手機平板 - 完全隱藏目錄 */
+    @media (max-width: 1200px) {
+      .TOC {
+        display: none !important;
+      }
+
+      .TOC__Trigger {
+        display: none !important;
+      }
+
+      /* 移除文章內容的 margin，因為沒有目錄了 */
+      .Post {
+        margin-right: 0;
+        padding-right: 0;
+      }
+    }
+  </style>
+
+  <script>
+    ;(function () {
+      'use strict'
+
+      // 等待 DOM 加載完成
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTOC)
+      } else {
+        initTOC()
+      }
+
+      function initTOC() {
+        const content = document.querySelector('.Post__Content')
+        const tocNav = document.getElementById('tocNav')
+        const tocContainer = document.getElementById('toc')
+        const tocToggle = document.getElementById('tocToggle')
+        const tocClose = document.getElementById('tocClose')
+        const tocTrigger = document.getElementById('tocTrigger')
+
+        if (!content || !tocNav || !tocContainer) return
+
+        // 提取所有標題
+        const headings = content.querySelectorAll('h1, h2, h3, h4, h5, h6')
+
+        if (headings.length === 0) {
+          tocContainer.style.display = 'none'
+          return
+        }
+
+        // 檢查是否為桌面版
+        const isDesktop = () => window.innerWidth > 1200
+
+        // 隱藏目錄功能（桌面版）
+        if (tocClose && tocTrigger) {
+          tocClose.addEventListener('click', function () {
+            if (isDesktop()) {
+              tocContainer.classList.add('hidden')
+              document.body.classList.add('toc-hidden')
+              tocTrigger.classList.add('visible')
+            }
+          })
+
+          tocTrigger.addEventListener('click', function () {
+            if (isDesktop()) {
+              tocTrigger.classList.remove('visible')
+              tocContainer.classList.remove('hidden')
+              document.body.classList.remove('toc-hidden')
+            }
+          })
+        }
+
+        // 響應式調整
+        window.addEventListener('resize', function () {
+          if (!isDesktop()) {
+            tocContainer.classList.remove('hidden')
+            document.body.classList.remove('toc-hidden')
+            if (tocTrigger) {
+              tocTrigger.classList.remove('visible')
+            }
+          } else {
+            // 桌面版確保按鈕狀態正確
+            if (tocContainer.classList.contains('hidden')) {
+              tocTrigger.classList.add('visible')
+            }
+          }
+        })
+
+        // 為每個標題添加 ID（如果沒有的話）
+        const tocItems = []
+        headings.forEach((heading, index) => {
+          if (!heading.id) {
+            heading.id = `heading-${index}`
+          }
+
+          const level = parseInt(heading.tagName.substring(1))
+          const text = heading.textContent.trim()
+
+          tocItems.push({
+            id: heading.id,
+            text: text,
+            level: level,
+            element: heading,
+          })
+        })
+
+        // 生成目錄 HTML
+        let tocHTML = ''
+        tocItems.forEach(item => {
+          tocHTML += `
+            <a href="#${item.id}" 
+               class="TOC__Item" 
+               data-level="${item.level}"
+               data-target="${item.id}">
+              ${item.text}
+            </a>
+          `
+        })
+        tocNav.innerHTML = tocHTML
+
+        // 平滑滾動
+        const tocLinks = tocNav.querySelectorAll('.TOC__Item')
+        tocLinks.forEach(link => {
+          link.addEventListener('click', function (e) {
+            e.preventDefault()
+            const targetId = this.getAttribute('data-target')
+            const targetElement = document.getElementById(targetId)
+
+            if (targetElement) {
+              const offsetTop =
+                targetElement.getBoundingClientRect().top +
+                window.pageYOffset -
+                100
+              window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth',
+              })
+
+              // 更新 URL hash（不觸發跳轉）
+              history.pushState(null, null, `#${targetId}`)
+            }
+          })
+        })
+
+        // 滾動監聽 - 高亮當前標題
+        let ticking = false
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(function () {
+              updateActiveHeading(headings, tocLinks)
+              ticking = false
+            })
+            ticking = true
+          }
+        })
+
+        // 初始化時設定活動標題
+        updateActiveHeading(headings, tocLinks)
+
+        // 折疊/展開功能（移動端）
+        if (tocToggle) {
+          tocToggle.addEventListener('click', function () {
+            tocContainer.classList.toggle('collapsed')
+          })
+        }
+      }
+
+      function updateActiveHeading(headings, tocLinks) {
+        const scrollPosition = window.scrollY + 120
+
+        let activeIndex = -1
+        headings.forEach((heading, index) => {
+          const headingTop = heading.offsetTop
+          if (scrollPosition >= headingTop - 50) {
+            activeIndex = index
+          }
+        })
+
+        tocLinks.forEach((link, index) => {
+          if (index === activeIndex) {
+            link.classList.add('active')
+          } else {
+            link.classList.remove('active')
+          }
+        })
+      }
+    })()
+  </script>
+
+  <!-- Image Alignment Class Normalizer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const images = document.querySelectorAll('.Post__Content .Image--Normal')
+
+      images.forEach(imageBlock => {
+        const dataAlign = imageBlock.getAttribute('data-align')
+
+        if (
+          dataAlign === 'left' ||
+          dataAlign === 'center' ||
+          dataAlign === 'right'
+        ) {
+          imageBlock.classList.add('align-' + dataAlign)
+        }
+      })
+    })
+  </script>
+</html>
