@@ -53,7 +53,9 @@ export function excerptFromHTML(
 /** First image in the page that is hosted on the site itself. */
 export function firstLocalImage(html: string): string | undefined {
   const match = /<img\b[^>]*\bsrc="(assets\/[^"]+)"/i.exec(html)
-  return match ? match[1] : undefined
+  // Pages show compressed photo.png.webp copies; link previews use the
+  // original, since some platforms do not accept WebP.
+  return match ? match[1].replace(/(\.(?:png|jpe?g))\.webp$/i, '$1') : undefined
 }
 
 /** Percent-encode a site path (e.g. Chinese file names) exactly once. */
