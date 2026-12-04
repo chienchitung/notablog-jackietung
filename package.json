@@ -37,6 +37,7 @@
     "nast-util-from-notionapi": "1.4.8",
     "nast-util-to-react": "1.4.2",
     "notionapi-agent": "^3.0.0",
+    "sharp": "^0.33.5",
     "squirrelly": "^8.0.8",
     "unist-util-visit": "^2.0.3"
   },
