@@ -1,33 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <%- include('partials/head.html', { fontSize: 20, favicon: siteMeta.iconUrl }) %>
-  <title><%= post.title %>&nbsp;|&nbsp;<%= siteMeta.title %></title>
-  <meta property="og:type" content="blog">
-  <meta property="og:title" content="<%= post.title %>">
-  <% if (post.description) { %>
-    <meta name="description" content="<%= post.descriptionPlain %>">
-    <meta property="og:description" content="<%= post.descriptionPlain %>">
-  <% } %>
-  <% if (post.iconUrl) { %>
-    <meta property="og:image" content="<%= post.iconUrl %>">
-  <% } %>
-</head>
+<html lang="zh-TW">
+  <head>
+    <%- include('partials/head.html', { fontSize: 20, favicon: siteMeta.iconUrl
+    }) %>
+    <title><%= post.title %>&nbsp;|&nbsp;<%= siteMeta.title %></title>
+    <%- include('partials/seo.html', { seo, siteMeta, title: post.title + ' | '
+    + siteMeta.title, ogType: 'website' }) %>
+  </head>
 
   <%- include('partials/navbar.html', { siteMeta }) %>
-  
+
   <div class="Timeline">
     <header class="Timeline__Header">
       <h1 class="Timeline__Title"><%= post.title %></h1>
       <% if (post.description) { %>
-        <p class="Timeline__Desc"><%= post.description %></p>
+      <p class="Timeline__Desc"><%= post.description %></p>
       <% } %>
     </header>
 
-    <div class="Timeline__Content">
-      <%- post.contentHTML %>
-    </div>
+    <div class="Timeline__Content"><%- post.contentHTML %></div>
 
     <%- include('partials/footer.html', { siteMeta }) %>
   </div>
@@ -121,13 +112,13 @@
       border-radius: 12px;
       padding: 28px;
       transition: all 0.3s ease;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
       min-height: 280px; /* Ensure enough height for content */
     }
 
     .Timeline__Content tr:hover {
       transform: translateX(8px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
     /* Placeholder image on the left - spans all rows */
@@ -172,7 +163,7 @@
       grid-row: 1;
       margin-bottom: 4px; /* Reduced from 8px for tighter spacing */
     }
-    
+
     .Timeline__Content td:nth-child(2) .SemanticString,
     .Timeline__Content td:nth-child(2) .Pill {
       display: inline-flex;
@@ -264,9 +255,9 @@
       font-weight: 800;
       transition: opacity 0.2s;
     }
-    
+
     .Timeline__Content td:nth-child(4) a::after {
-      content: "READ MORE →";
+      content: 'READ MORE →';
       color: var(--color-primary);
       font-size: 0.85rem;
       font-weight: 700;
@@ -422,55 +413,69 @@
     }
 
     /* Hide elements */
-    .Timeline__Content td > * { border: none !important; }
-    .Timeline__Content td:empty { display: none; }
-    .Timeline__Content .PageRoot > h3 { display: none !important; }
-    .Timeline__Content .CollectionInline > h3 { display: none !important; }
-    .Timeline__Content h3 { display: none !important; }
+    .Timeline__Content td > * {
+      border: none !important;
+    }
+    .Timeline__Content td:empty {
+      display: none;
+    }
+    .Timeline__Content .PageRoot > h3 {
+      display: none !important;
+    }
+    .Timeline__Content .CollectionInline > h3 {
+      display: none !important;
+    }
+    .Timeline__Content h3 {
+      display: none !important;
+    }
   </style>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Find all tables in the timeline content
-      const tables = document.querySelectorAll('.Timeline__Content table');
-      
+      const tables = document.querySelectorAll('.Timeline__Content table')
+
       tables.forEach(table => {
         // In the desktop layout, the image is in the 5th column (index 4)
         // Check rows
-        const rows = table.querySelectorAll('tr');
+        const rows = table.querySelectorAll('tr')
         rows.forEach(row => {
-          const cells = row.querySelectorAll('td');
+          const cells = row.querySelectorAll('td')
           if (cells.length >= 5) {
-            const imageCell = cells[4];
-            const link = imageCell.querySelector('a');
-            
+            const imageCell = cells[4]
+            const link = imageCell.querySelector('a')
+
             if (link) {
-              const href = link.getAttribute('href');
+              const href = link.getAttribute('href')
               // Check if it looks like an image
-              if (href && (href.match(/\.(jpeg|jpg|gif|png|webp|svg)$/i) || href.startsWith('assets/notion/'))) {
+              if (
+                href &&
+                (href.match(/\.(jpeg|jpg|gif|png|webp|svg)$/i) ||
+                  href.startsWith('assets/notion/'))
+              ) {
                 // Create image element
-                const img = document.createElement('img');
-                img.src = href;
-                img.alt = link.textContent || 'Publication Image';
-                img.style.width = '100%';
-                img.style.height = '100%';
-                img.style.objectFit = 'cover';
-                img.style.borderRadius = '8px';
-                
+                const img = document.createElement('img')
+                img.src = href
+                img.alt = link.textContent || 'Publication Image'
+                img.style.width = '100%'
+                img.style.height = '100%'
+                img.style.objectFit = 'cover'
+                img.style.borderRadius = '8px'
+
                 // Replace link with image
-                imageCell.innerHTML = '';
-                imageCell.appendChild(img);
-                
+                imageCell.innerHTML = ''
+                imageCell.appendChild(img)
+
                 // Also update the ::before pseudo-element background if possible
                 // (Using CSS variable or inline style on the row)
-                row.style.setProperty('--card-image', `url('${href}')`);
-                row.classList.add('has-image');
+                row.style.setProperty('--card-image', `url('${href}')`)
+                row.classList.add('has-image')
               }
             }
           }
-        });
-      });
-    });
+        })
+      })
+    })
   </script>
 
   <style>
@@ -495,5 +500,4 @@
       left: -9999px !important;
     }
   </style>
-
 </html>

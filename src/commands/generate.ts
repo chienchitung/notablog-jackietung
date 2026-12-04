@@ -11,6 +11,7 @@ import { renderIndex } from '../renderIndex'
 import { renderPost } from '../renderPost'
 import { log, parseJSON } from '../utils/misc'
 import { getPageIDFromCollectionPageURL, toDashID } from '../utils/notion'
+import { DEFAULT_SITE_URL, toCleanPath } from '../utils/seo'
 import { createNotionAgent } from '../utils/notionAgent'
 import { RenderPostTask, SiteContext, ThemeConfig } from '../types'
 
@@ -131,6 +132,8 @@ export async function generate(
   /** Fetch site metadata. */
   log.info('Fetch site metadata')
   const siteContext = await parseTable(config.get('url'), notionAgent, config)
+  const siteUrl = config.get('siteUrl') || DEFAULT_SITE_URL
+  siteContext.siteUrl = siteUrl
 
   /** Render home page and tags */
   log.info('Render home page and tags')
@@ -238,11 +241,9 @@ export async function generate(
   /** Prune orphaned files. */
   pruneOrphanedFiles(siteContext, dirs)
 
-  /** Update sitemap.xml. */
-  writeSitemapXml({
-    outDir,
-    siteUrl: config.get('siteUrl') || 'https://www.chienchitung.com',
-  })
+  /** Update sitemap.xml and robots.txt. */
+  writeSitemapXml({ outDir, siteUrl })
+  writeRobotsTxt({ outDir, siteUrl })
 
   return 0
 }
@@ -317,11 +318,9 @@ function writeSitemapXml(options: SitemapOptions): void {
           .split(path.sep)
           .join('/')
 
-        if (relativePath === 'index.html') {
-          urls.add(`${normalizedBase}/`)
-        } else {
-          urls.add(`${normalizedBase}/${relativePath}`)
-        }
+        // List the extensionless URLs the site actually serves; the .html
+        // forms redirect (Vercel cleanUrls).
+        urls.add(`${normalizedBase}/${toCleanPath(relativePath)}`)
       }
     })
   }
@@ -340,4 +339,14 @@ function writeSitemapXml(options: SitemapOptions): void {
     `</urlset>\n`
 
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf-8')
+}
+
+function writeRobotsTxt(options: SitemapOptions): void {
+  const { outDir, siteUrl } = options
+  log.info('Generate robots.txt')
+  const robotsTxt =
+    'User-agent: *\n' +
+    'Allow: /\n\n' +
+    `Sitemap: ${siteUrl.replace(/\/$/, '')}/sitemap.xml\n`
+  fs.writeFileSync(path.join(outDir, 'robots.txt'), robotsTxt, 'utf-8')
 }

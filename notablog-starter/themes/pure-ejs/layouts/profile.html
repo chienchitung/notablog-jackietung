@@ -1,19 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
   <head>
     <%- include('partials/head.html', { fontSize: 18, favicon: siteMeta.iconUrl
     }) %>
     <title><%= post.title %> | <%= siteMeta.title %></title>
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="<%= post.title %>" />
-    <% if (post.description) { %>
-    <meta name="description" content="<%= post.descriptionPlain %>" />
-    <meta property="og:description" content="<%= post.descriptionPlain %>" />
-    <% } %>
-    <meta
-      property="og:image"
-      content="<%= post.iconUrl || siteMeta.iconUrl %>"
-    />
+    <%- include('partials/seo.html', { seo, siteMeta, title: post.title + ' | '
+    + siteMeta.title, ogType: 'profile' }) %>
   </head>
 
   <body>
