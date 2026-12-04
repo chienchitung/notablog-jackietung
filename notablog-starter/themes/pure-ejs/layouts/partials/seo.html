@@ -1,0 +1,15 @@
+<%# Search and link-preview metadata shared by every layout. Expects: seo {
+canonicalUrl, description, imageUrl }, title, ogType, siteMeta. %>
+<meta name="description" content="<%= seo.description %>" />
+<link rel="canonical" href="<%= seo.canonicalUrl %>" />
+<meta property="og:site_name" content="<%= siteMeta.title %>" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:type" content="<%= ogType %>" />
+<meta property="og:title" content="<%= title %>" />
+<meta property="og:description" content="<%= seo.description %>" />
+<meta property="og:url" content="<%= seo.canonicalUrl %>" />
+<meta property="og:image" content="<%= seo.imageUrl %>" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="<%= title %>" />
+<meta name="twitter:description" content="<%= seo.description %>" />
+<meta name="twitter:image" content="<%= seo.imageUrl %>" />

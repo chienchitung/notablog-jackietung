@@ -19,6 +19,8 @@ export interface SiteContext {
   pages: PageMetadata[]
   /** tag name -> pages */
   tagMap: Map<string, PageMetadata[]>
+  /** Public site origin, used for canonical and sharing URLs. */
+  siteUrl?: string
 }
 
 export interface PageMetadata {

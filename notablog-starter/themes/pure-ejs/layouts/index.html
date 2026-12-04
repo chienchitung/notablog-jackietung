@@ -4,18 +4,11 @@
     <%- include('partials/head.html', { fontSize: 20, favicon: siteMeta.iconUrl
     }) %>
     <title>董建祺 (Jackie Tung) | 數據策略與AI應用專家</title>
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="董建祺 (Jackie Tung) | 數據策略與AI應用專家"
-    />
-    <meta
-      property="og:description"
-      content="協助企業從數據中挖掘線索，提出可行的解決方案。專注於流程制度建立、數據策略規劃與商業分析。"
-    />
-    <% if (siteMeta.iconUrl) { %>
-    <meta property="og:image" content="<%= siteMeta.iconUrl %>" />
-    <% } %>
+    <%- include('partials/seo.html', { seo, siteMeta, title: pageTitle, ogType:
+    'website' }) %>
+    <script type="application/ld+json">
+      <%- structuredData %>
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script
       src="https://challenges.cloudflare.com/turnstile/v0/api.js"

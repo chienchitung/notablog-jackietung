@@ -6,6 +6,12 @@ import { renderToHTML } from 'nast-util-to-react'
 import { downloadAssets } from './utils/downloadAssets'
 import { getOnePageAsTreeWithRetry, toDashID } from './utils/notion'
 import { log, objAccess } from './utils/misc'
+import {
+  DEFAULT_SITE_URL,
+  buildPageSeo,
+  excerptFromHTML,
+  firstLocalImage,
+} from './utils/seo'
 import { RenderPostTask, SiteContext } from './types'
 
 interface AccessFunction {
@@ -262,12 +268,27 @@ Cache of page "${pageID}" is corrupted, run "notablog generate --fresh <path_to_
           }
         )
 
+      // Pages without a Notion description get one from their own text,
+      // and share their first image in link previews.
+      const seo = buildPageSeo({
+        siteUrl: siteContext.siteUrl || DEFAULT_SITE_URL,
+        pageUrl: pageMetadata.url,
+        description: pageMetadata.descriptionPlain,
+        fallbackDescription:
+          excerptFromHTML(contentHTML) || siteContext.descriptionPlain,
+        image: firstLocalImage(contentHTML),
+      })
+
       const pageHTML = renderer.render(pageMetadata.template, {
         siteMeta: siteContext,
         post: {
           ...pageMetadata,
           contentHTML,
         },
+        seo,
+        // Built here so the templates hold no multi-word string literals
+        // that formatting could wrap across lines.
+        pageTitle: `${pageMetadata.title} | ${siteContext.title}`,
       })
 
       await fsPromises.writeFile(outPath, pageHTML, { encoding: 'utf-8' })

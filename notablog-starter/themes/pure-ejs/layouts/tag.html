@@ -5,16 +5,8 @@
     <%- include('partials/head.html', { fontSize: 20, favicon: siteMeta.iconUrl
     }) %>
     <title>#<%= tagName %> | <%= siteMeta.title %></title>
-    <meta property="og:type" content="blog" />
-    <meta
-      property="og:title"
-      content="#<%= tagName %> | <%= siteMeta.title %>"
-    />
-    <meta name="description" content="標籤為 #<%= tagName %> 的相關文章" />
-    <meta
-      property="og:description"
-      content="標籤為 #<%= tagName %> 的相關文章"
-    />
+    <%- include('partials/seo.html', { seo, siteMeta, title: pageTitle, ogType:
+    'website' }) %>
   </head>
 
   <body>
