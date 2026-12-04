@@ -286,6 +286,9 @@ Cache of page "${pageID}" is corrupted, run "notablog generate --fresh <path_to_
           contentHTML,
         },
         seo,
+        // Built here so the templates hold no multi-word string literals
+        // that formatting could wrap across lines.
+        pageTitle: `${pageMetadata.title} | ${siteContext.title}`,
       })
 
       await fsPromises.writeFile(outPath, pageHTML, { encoding: 'utf-8' })

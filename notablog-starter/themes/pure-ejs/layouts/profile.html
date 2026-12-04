@@ -4,8 +4,8 @@
     <%- include('partials/head.html', { fontSize: 18, favicon: siteMeta.iconUrl
     }) %>
     <title><%= post.title %> | <%= siteMeta.title %></title>
-    <%- include('partials/seo.html', { seo, siteMeta, title: post.title + ' | '
-    + siteMeta.title, ogType: 'profile' }) %>
+    <%- include('partials/seo.html', { seo, siteMeta, title: pageTitle, ogType:
+    'profile' }) %>
   </head>
 
   <body>

@@ -27,6 +27,7 @@ export function renderIndex(task: RenderIndexTask): void {
   const html = renderer.render('index', {
     siteMeta,
     seo,
+    pageTitle: '董建祺 (Jackie Tung) | 數據策略與AI應用專家',
     structuredData: serializeStructuredData(
       buildHomeStructuredData(seo.canonicalUrl, siteMeta.title, seo.description)
     ),
@@ -39,6 +40,7 @@ export function renderIndex(task: RenderIndexTask): void {
       siteMeta,
       tagName: tagVal,
       pages: pageMetas,
+      pageTitle: `#${tagVal} | ${siteMeta.title}`,
       seo: buildPageSeo({
         siteUrl,
         pageUrl: `tag/${tagVal}.html`,
