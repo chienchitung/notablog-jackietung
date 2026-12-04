@@ -6,20 +6,9 @@
     <title>董建祺 (Jackie Tung) | 數據策略與AI應用專家</title>
     <% const pageTitle = '董建祺 (Jackie Tung) | 數據策略與AI應用專家' %> <%-
     include('partials/seo.html', { seo, siteMeta, title: pageTitle, ogType:
-    'website' }) %> <% const homeUrl = seo.canonicalUrl const structuredData = {
-    '@context': 'https://schema.org', '@graph': [ { '@type': 'Person', '@id':
-    homeUrl + '#person', name: '董建祺', alternateName: ['Jackie Tung',
-    'Chien-Chi Tung'], url: homeUrl, image: homeUrl + 'img/jackie.png',
-    jobTitle: '數位成長分析師', description: seo.description, knowsAbout:
-    ['數據分析', '數據策略', '商業分析', 'A/B 測試', 'AI 應用', '數位成長'],
-    sameAs: [ 'https://www.linkedin.com/in/chien-chi-tung/',
-    'https://github.com/chienchitung', 'https://www.jtdatastoryteller.com/',
-    'https://www.threads.com/@jt.datastoryteller',
-    'https://www.instagram.com/jt.datastoryteller', ], }, { '@type': 'WebSite',
-    '@id': homeUrl + '#website', name: siteMeta.title, url: homeUrl, inLanguage:
-    'zh-TW', publisher: { '@id': homeUrl + '#person' }, }, ], } %>
+    'website' }) %>
     <script type="application/ld+json">
-      <%- JSON.stringify(structuredData).replace(/</g, '\\u003c') %>
+      <%- structuredData %>
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script
