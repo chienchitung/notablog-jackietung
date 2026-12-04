@@ -434,7 +434,7 @@
 </script>
 
 
-  <div class="Container GlobalLayout">
+  <div class="Container GlobalLayout PostLayout">
     <article class="Post">
       <header class="Post__Header">
         <!-- Cover image removed to avoid duplication with content images. 
@@ -986,17 +986,33 @@
       margin-bottom: 80px;
     }
 
-    /* 桌面版：为文章添加右侧边距，避免被目录遮蔽 */
-    @media (min-width: 1200px) {
-      .Post {
-        margin-right: 150px;
-        padding-right: 16px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /*
+     * Desktop: the article and the table of contents sit in two grid
+     * columns, so the TOC can never cover the content. Closing the TOC
+     * gives the article the full width.
+     */
+    @media (min-width: 1201px) {
+      .PostLayout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        column-gap: 40px;
+        align-items: start;
       }
 
-      body.toc-hidden .Post {
-        margin-right: 0;
-        padding-right: 0;
+      body.toc-hidden .PostLayout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .PostLayout > .TOC {
+        position: sticky;
+        top: 96px;
+        right: auto;
+        width: auto;
+        margin-top: 60px;
+      }
+
+      .PostLayout > .TOC.hidden {
+        display: none;
       }
     }
 
@@ -1112,8 +1128,20 @@
     /* Responsive adjustments for the card */
     @media (max-width: 768px) {
       .Post__Content {
-        padding: 24px;
+        padding: 20px 16px;
         border-radius: 12px;
+        font-size: 0.95rem;
+        line-height: 1.75;
+      }
+
+      /* Nested blocks and lists indent less so lines stay readable */
+      .Post__Content .Text__Children {
+        margin-left: 0.75em;
+      }
+
+      .Post__Content .BulletedListWrapper,
+      .Post__Content .NumberedListWrapper {
+        padding-left: 1.25em;
       }
     }
 
@@ -1396,14 +1424,6 @@
       font-size: 0.75rem;
     }
 
-    /* 大螢幕優化 */
-    @media (min-width: 1440px) {
-      .TOC {
-        right: max(48px, calc((100vw - var(--max-width)) / 2 - 320px));
-        width: 280px;
-      }
-    }
-
     /* 中型螢幕和手機平板 - 完全隱藏目錄 */
     @media (max-width: 1200px) {
       .TOC {
@@ -1448,6 +1468,8 @@
 
         if (headings.length === 0) {
           tocContainer.style.display = 'none'
+          // Let the article take the TOC column's space too
+          document.body.classList.add('toc-hidden')
           return
         }
 
