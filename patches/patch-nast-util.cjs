@@ -141,8 +141,9 @@ if (!code.includes(sharedAgentCall)) {
   }
 }
 
+// Strip any earlier version of the alignment patch before re-applying it.
 const alignmentPatchPattern =
-  /\n\s*\/\*\* PATCHED: preserve visual block alignment \*\/\n\s*format: \{\n\s*block_alignment_horizontal: format\.block_alignment_horizontal\n\s*\},/g
+  /\n\s*\/\*\* PATCHED: preserve visual block alignment \*\/\n\s*format: \{[^}]*\},/g
 const codeWithoutAlignmentPatch = code.replace(alignmentPatchPattern, '')
 if (codeWithoutAlignmentPatch !== code) {
   code = codeWithoutAlignmentPatch
@@ -155,7 +156,8 @@ if (!code.includes('/** PATCHED: preserve visual block alignment */')) {
     `$1
         /** PATCHED: preserve visual block alignment */
         format: {
-            block_alignment_horizontal: format.block_alignment_horizontal
+            block_alignment_horizontal: format.block_alignment_horizontal,
+            block_alignment: format.block_alignment
         },`
   )
   changed = true

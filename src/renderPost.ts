@@ -4,6 +4,7 @@ import visit from 'unist-util-visit'
 import { renderToHTML } from 'nast-util-to-react'
 
 import { downloadAssets } from './utils/downloadAssets'
+import { replaceCalloutEmoji } from './utils/emojiIcons'
 import { getOnePageAsTreeWithRetry, toDashID } from './utils/notion'
 import { log, objAccess } from './utils/misc'
 import {
@@ -25,6 +26,8 @@ interface NodeWithAlignment {
   uri?: string
   format?: {
     block_alignment_horizontal?: string
+    /** Newer Notion data stores image alignment here instead. */
+    block_alignment?: string
   }
   children?: NodeWithAlignment[]
 }
@@ -59,17 +62,11 @@ function findImageAlignment(
   node: NodeWithAlignment,
   alignmentMap: Map<string, string>
 ): void {
-  if (node.type === 'image' && node.format?.block_alignment_horizontal) {
-    addImageAlignment(
-      alignmentMap,
-      node.id,
-      node.format.block_alignment_horizontal
-    )
-    addImageAlignment(
-      alignmentMap,
-      node.uri,
-      node.format.block_alignment_horizontal
-    )
+  const alignment =
+    node.format?.block_alignment_horizontal || node.format?.block_alignment
+  if (node.type === 'image' && alignment) {
+    addImageAlignment(alignmentMap, node.id, alignment)
+    addImageAlignment(alignmentMap, node.uri, alignment)
   }
 
   if (node.children && Array.isArray(node.children)) {
@@ -255,7 +252,7 @@ Cache of page "${pageID}" is corrupted, run "notablog generate --fresh <path_to_
       const alignmentMap = new Map<string, string>()
       findImageAlignment(tree as NodeWithAlignment, alignmentMap)
 
-      const contentHTML = renderToHTML(tree)
+      const contentHTML = replaceCalloutEmoji(renderToHTML(tree))
         .replace(/<img /g, '<img loading="lazy" decoding="async" ')
         .replace(
           /<div id="([^"]+)" class="Image Image--Normal">/g,
