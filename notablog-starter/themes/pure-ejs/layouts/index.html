@@ -1231,6 +1231,7 @@
           })
             .then(response => {
               if (response.ok) {
+                document.dispatchEvent(new Event('jt:contact-success'))
                 form.style.display = 'none'
                 successMessage.style.display = 'block'
                 form.reset()
