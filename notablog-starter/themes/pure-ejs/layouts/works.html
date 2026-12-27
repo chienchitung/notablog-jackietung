@@ -279,6 +279,49 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .Works {
+        margin-top: 32px;
+      }
+
+      .Works__Header {
+        margin-bottom: 32px;
+      }
+
+      .Works__Title {
+        font-size: 1.75rem;
+      }
+
+      .Works__Content tr {
+        min-height: 0;
+      }
+
+      /* One shared inset for the title, description and links */
+      .Works__Content .Table > table td {
+        height: auto;
+        padding: 0 16px;
+      }
+
+      .Works__Content .Works__TitleCell {
+        font-size: 1.0625rem;
+        margin-top: 16px;
+        margin-bottom: 8px !important;
+      }
+
+      .Works__Content .Works__DescriptionCell {
+        font-size: 0.9375rem;
+        margin-bottom: 12px;
+      }
+
+      .Works__Content .Works__Actions {
+        padding: 0 16px 16px;
+      }
+
+      .Works__Action {
+        font-size: 0.875rem;
+      }
+    }
+
     /* Hide elements */
     .Works__Content td > * {
       border: none !important;

@@ -412,6 +412,39 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .Timeline {
+        margin-top: 32px;
+      }
+
+      .Timeline__Title {
+        font-size: 1.75rem;
+      }
+
+      /* Cell margins are reset above, so space the card's rows with gap */
+      .Timeline__Content .Table > table > tbody > tr {
+        gap: 8px !important;
+      }
+
+      .Timeline__Content td:nth-child(1),
+      .Timeline__Content .Table__CellTitle {
+        font-size: 1.0625rem !important;
+      }
+
+      .Timeline__Content td:nth-child(2) .SemanticString,
+      .Timeline__Content td:nth-child(2) .Pill {
+        font-size: 0.8125rem !important;
+      }
+
+      .Timeline__Content td:nth-child(3) {
+        font-size: 0.9375rem !important;
+      }
+
+      .Timeline__Content td:nth-child(4) a::after {
+        font-size: 0.875rem;
+      }
+    }
+
     /* Hide elements */
     .Timeline__Content td > * {
       border: none !important;
