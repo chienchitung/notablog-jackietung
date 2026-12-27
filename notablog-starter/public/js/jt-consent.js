@@ -20,6 +20,10 @@
   function start() {
     if (!production || active) return
     active = true
+    document.querySelectorAll('template.jt-embed').forEach(t => {
+      t.previousElementSibling.remove()
+      t.replaceWith(t.content.cloneNode(true))
+    })
     window.dataLayer = window.dataLayer || []
     window.gtag = gtag
     gtag('consent', 'default', { ...adsOff, analytics_storage: 'denied' })
@@ -58,22 +62,35 @@
   banner.id = 'jt-consent'
   banner.setAttribute('aria-labelledby','jt-title')
   banner.innerHTML = `
-    <strong id="jt-title">要允許網站分析嗎？</strong>
-    <p>同意後，我會使用 Google Analytics 及分析 Cookie，了解哪些作品和文章受到關注，作為改善網站的參考。拒絕也能正常瀏覽，隨時可在頁尾更改選擇。 <a href="/privacy-policy">隱私權政策</a></p>
-    <div><button type="button" data-value="no">拒絕分析</button><button type="button" data-value="yes">允許分析</button></div>`
+    <div class="Container jt-bar">
+      <div class="jt-copy">
+        <strong id="jt-title">Cookie 偏好設定</strong>
+        <p>同意後，我會透過 Google Analytics 了解哪些內容最受關注，並載入使用分析 Cookie 的 Substack 訂閱表單。你可以隨時在頁尾更改選擇。 <a href="/privacy-policy">隱私權政策</a></p>
+      </div>
+      <div class="jt-actions"><button type="button" data-value="no">僅限必要</button><button type="button" data-value="yes">全部接受</button></div>
+    </div>`
   const style = document.createElement('style')
   style.textContent = `
-    #jt-consent{position:fixed;z-index:2147483646;bottom:max(14px,env(safe-area-inset-bottom));right:16px;
-      width:min(420px,calc(100% - 32px));max-height:85vh;overflow:auto;box-sizing:border-box;
-      color:#172438;background:#fff;padding:20px;border:1px solid #d9e2ec;border-radius:16px;
-      box-shadow:0 6px 32px #112a4926;font:15px/1.6 system-ui,sans-serif;text-align:left}
+    #jt-consent{position:fixed;z-index:2147483646;inset:auto 0 0;background:#fff;color:#162337;
+      border-top:1px solid #dfe5ee;box-shadow:0 -4px 24px #1427460d;font:15px/1.6 system-ui,sans-serif;
+      text-align:left;max-height:75vh;overflow:auto;padding:17px 0 calc(17px + env(safe-area-inset-bottom))}
     #jt-consent[hidden]{display:none!important}
-    #jt-consent strong{font-size:17px} #jt-consent p{font-size:14px;color:#425269;margin:6px 0 14px}
-    #jt-consent a{color:#1554a0;text-decoration:underline}
-    #jt-consent div{display:flex;gap:10px}
-    #jt-consent button{font:600 15px system-ui;flex:1;background:#eef5ff;color:#124c99;min-height:44px;border:1px solid #b4cdf0;border-radius:9px;cursor:pointer}
-    #jt-consent button:hover{background:#dcecff}
+    #jt-consent .jt-bar{display:flex;gap:36px;align-items:center;justify-content:space-between}
+    #jt-consent strong{font-size:16px;font-weight:650}
+    #jt-consent p{font:400 14px/1.65 system-ui,sans-serif;color:#465569;margin:3px 0 0}
+    #jt-consent a{color:#185ba9;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    #jt-consent .jt-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;flex:none}
+    #jt-consent button{cursor:pointer;min-width:128px;padding:0 14px;min-height:44px;white-space:nowrap;
+      border:1px solid #a1b4ce;background:#fff;color:#174c93;border-radius:9px;font:600 15px system-ui}
+    #jt-consent button:hover,#jt-consent button:focus-visible{background:#edf5ff;border-color:#2368bb}
     #jt-settings{background:none;border:0;padding:6px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+    .jt-subscribe{display:inline-block;background:#1764b6;color:white!important;border-radius:10px;padding:12px 24px;font:600 16px system-ui;text-decoration:none}
+    @media(max-width:850px){
+      #jt-consent{padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+      #jt-consent .jt-bar{display:grid;grid-template-columns:1fr;gap:12px}
+      #jt-consent .jt-actions{gap:8px}
+      #jt-consent button{min-width:0;padding:0 4px}
+    }
   `
   document.head.append(style)
   const settings = document.createElement('button')
@@ -85,7 +102,7 @@
     banner.hidden = !open
     settings.setAttribute('aria-expanded', String(open))
     for (const b of banner.querySelectorAll('button')) {
-      b.textContent = (b.dataset.value === 'yes' ? '允許分析' : '拒絕分析') +
+      b.textContent = (b.dataset.value === 'yes' ? '全部接受' : '僅限必要') +
         (b.dataset.value === read() ? ' ✓' : '')
     }
   }
@@ -98,7 +115,13 @@
     if (value === 'yes') start()
     else stop()
   }
-  document.body.append(banner)
+  const spacer = document.createElement('div')
+  spacer.setAttribute('aria-hidden','true')
+  document.body.append(banner, spacer)
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    spacer.style.height = banner.offsetHeight + 'px'
+    document.documentElement.style.scrollPaddingBottom = spacer.style.height
+  }).observe(banner)
   const policy = document.querySelector('.Footer__Meta a[href*="privacy-policy"]')
   if (policy) policy.after(settings)
   else document.body.append(settings)
