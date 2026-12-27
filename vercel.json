@@ -1,7 +1,64 @@
 {
-  "buildCommand": "echo 'Static files already generated'",
+  "buildCommand": "node tools/portfolio.mjs && node tools/validate-site.mjs",
   "outputDirectory": "notablog-starter/public",
   "installCommand": "npm install --legacy-peer-deps",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/roomlist",
+      "destination": "/side-project/roomlist",
+      "permanent": true
+    },
+    {
+      "source": "/mindmapnote",
+      "destination": "/side-project/mindmapnote",
+      "permanent": true
+    },
+    {
+      "source": "/roomwise",
+      "destination": "/side-project/roomwise",
+      "permanent": true
+    },
+    {
+      "source": "/data-machi",
+      "destination": "/side-project/data-machi",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/side-project/dashboard",
+      "permanent": true
+    },
+    {
+      "source": "/ikea-data-helpdesk",
+      "destination": "/side-project/ikea-data-helpdesk",
+      "permanent": true
+    },
+    {
+      "source": "/twitter-sentiment-with-netflix-stock",
+      "destination": "/side-project/twitter-sentiment-with-netflix-stock",
+      "permanent": true
+    },
+    {
+      "source": "/mindaitutor",
+      "destination": "/side-project/mindaitutor",
+      "permanent": true
+    },
+    {
+      "source": "/appsreviewai",
+      "destination": "/side-project/appsreviewai",
+      "permanent": true
+    },
+    {
+      "source": "/excel-master-game",
+      "destination": "/side-project/excel-master-game",
+      "permanent": true
+    },
+    {
+      "source": "/pulse-crm-ai",
+      "destination": "/side-project/pulse-crm-ai",
+      "permanent": true
+    }
+  ]
 }
