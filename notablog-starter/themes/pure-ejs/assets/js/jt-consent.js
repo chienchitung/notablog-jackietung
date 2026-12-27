@@ -65,7 +65,7 @@
     <div class="Container jt-bar">
       <div class="jt-copy">
         <strong id="jt-title">Cookie 偏好設定</strong>
-        <p>同意後，我會透過 Google Analytics 了解哪些內容最受關注，並載入使用分析 Cookie 的 Substack 訂閱表單。你可以隨時在頁尾更改選擇。 <a href="/privacy-policy">隱私權政策</a></p>
+        <p>同意後，我會透過 Google Analytics 了解哪些內容最受關注，並載入使用分析 Cookie 的 Substack 訂閱表單。你可以隨時到「<a href="/privacy-policy">隱私權政策</a>」更改選擇。</p>
       </div>
       <div class="jt-actions"><button type="button" data-value="no">僅限必要</button><button type="button" data-value="yes">全部接受</button></div>
     </div>`
@@ -83,7 +83,7 @@
     #jt-consent button{cursor:pointer;min-width:128px;padding:0 14px;min-height:44px;white-space:nowrap;
       border:1px solid #a1b4ce;background:#fff;color:#174c93;border-radius:9px;font:600 15px system-ui}
     #jt-consent button:hover,#jt-consent button:focus-visible{background:#edf5ff;border-color:#2368bb}
-    #jt-settings{background:none;border:0;padding:6px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+    #jt-settings{background:none;border:0;min-height:44px;padding:6px 0;font:500 16px/1.5 system-ui;color:#185ba9;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
     .jt-subscribe{display:inline-block;background:#1764b6;color:white!important;border-radius:10px;padding:12px 24px;font:600 16px system-ui;text-decoration:none}
     @media(max-width:850px){
       #jt-consent{padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
@@ -96,7 +96,7 @@
   const settings = document.createElement('button')
   settings.id = 'jt-settings'
   settings.type = 'button'
-  settings.textContent = 'Cookie 設定'
+  settings.textContent = '管理 Cookie 偏好設定'
   settings.setAttribute('aria-controls',banner.id)
   function show(open) {
     banner.hidden = !open
@@ -106,7 +106,7 @@
         (b.dataset.value === read() ? ' ✓' : '')
     }
   }
-  settings.onclick = () => { show(true); banner.querySelector('button').focus() }
+  settings.onclick = () => { show(true); banner.querySelector('[data-value="' + (read() || 'no') + '"]').focus() }
   banner.onclick = e => {
     const value = e.target.dataset.value
     if (!value) return
@@ -122,9 +122,9 @@
     spacer.style.height = banner.offsetHeight + 'px'
     document.documentElement.style.scrollPaddingBottom = spacer.style.height
   }).observe(banner)
-  const policy = document.querySelector('.Footer__Meta a[href*="privacy-policy"]')
-  if (policy) policy.after(settings)
-  else document.body.append(settings)
+  if (/^\/privacy-policy(?:\.html)?\/?$/.test(location.pathname)) {
+    document.querySelector('.Post__Title')?.after(settings)
+  }
   function sync() {
     const value = read()
     show(!value)
