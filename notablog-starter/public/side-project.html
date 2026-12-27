@@ -23,6 +23,13 @@
   :root {
     font-size: 20px;
   }
+
+  /* Phones use the standard 16px base so text is not oversized */
+  @media (max-width: 768px) {
+    :root {
+      font-size: 16px;
+    }
+  }
 </style>
 <script defer src="/js/jt-consent.js"></script>
 
@@ -1042,6 +1049,49 @@
       }
       .Works__Content table {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .Works {
+        margin-top: 32px;
+      }
+
+      .Works__Header {
+        margin-bottom: 32px;
+      }
+
+      .Works__Title {
+        font-size: 1.75rem;
+      }
+
+      .Works__Content tr {
+        min-height: 0;
+      }
+
+      /* One shared inset for the title, description and links */
+      .Works__Content .Table > table td {
+        height: auto;
+        padding: 0 16px;
+      }
+
+      .Works__Content .Works__TitleCell {
+        font-size: 1.0625rem;
+        margin-top: 16px;
+        margin-bottom: 8px !important;
+      }
+
+      .Works__Content .Works__DescriptionCell {
+        font-size: 0.9375rem;
+        margin-bottom: 12px;
+      }
+
+      .Works__Content .Works__Actions {
+        padding: 0 16px 16px;
+      }
+
+      .Works__Action {
+        font-size: 0.875rem;
       }
     }
 

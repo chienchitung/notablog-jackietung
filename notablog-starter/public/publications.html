@@ -23,6 +23,13 @@
   :root {
     font-size: 20px;
   }
+
+  /* Phones use the standard 16px base so text is not oversized */
+  @media (max-width: 768px) {
+    :root {
+      font-size: 16px;
+    }
+  }
 </style>
 <script defer src="/js/jt-consent.js"></script>
 
@@ -1178,6 +1185,39 @@
       /* Re-style the link specifically */
       .Timeline__Content td:nth-child(4) a {
         display: inline-flex !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .Timeline {
+        margin-top: 32px;
+      }
+
+      .Timeline__Title {
+        font-size: 1.75rem;
+      }
+
+      /* Cell margins are reset above, so space the card's rows with gap */
+      .Timeline__Content .Table > table > tbody > tr {
+        gap: 8px !important;
+      }
+
+      .Timeline__Content td:nth-child(1),
+      .Timeline__Content .Table__CellTitle {
+        font-size: 1.0625rem !important;
+      }
+
+      .Timeline__Content td:nth-child(2) .SemanticString,
+      .Timeline__Content td:nth-child(2) .Pill {
+        font-size: 0.8125rem !important;
+      }
+
+      .Timeline__Content td:nth-child(3) {
+        font-size: 0.9375rem !important;
+      }
+
+      .Timeline__Content td:nth-child(4) a::after {
+        font-size: 0.875rem;
       }
     }
 

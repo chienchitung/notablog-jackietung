@@ -23,6 +23,13 @@
   :root {
     font-size: 18px;
   }
+
+  /* Phones use the standard 16px base so text is not oversized */
+  @media (max-width: 768px) {
+    :root {
+      font-size: 16px;
+    }
+  }
 </style>
 <script defer src="/js/jt-consent.js"></script>
 
@@ -1108,10 +1115,25 @@
 
     /* Responsive adjustments for the card */
     @media (max-width: 768px) {
+      .Post {
+        margin-top: 32px;
+        margin-bottom: 48px;
+      }
+
+      .Post__Header {
+        margin-bottom: 24px;
+      }
+
+      .Post__Title {
+        font-size: 1.75rem;
+        line-height: 1.35;
+        margin-bottom: 8px;
+      }
+
       .Post__Content {
-        padding: 20px 16px;
+        padding: 20px 14px;
         border-radius: 12px;
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1.75;
       }
 
