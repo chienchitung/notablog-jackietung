@@ -2,6 +2,7 @@
 // table links a card to its detail page; no second list of summaries to edit.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const root = resolve('notablog-starter/public')
@@ -10,6 +11,8 @@ const save = (file, body) => writeFileSync(resolve(root, file), body)
 const site = 'https://www.chienchitung.com'
 const folder = 'side-project'
 const html = new Map(readdirSync(root).filter(f => f.endsWith('.html')).map(f => [f, read(f)]))
+// Refresh cached consent code only when its contents change.
+const consentVersion = createHash('sha256').update(read('js/jt-consent.js')).digest('hex').slice(0,16)
 const slugs = new Set()
 const index = folder + '.html'
 const content = markup => markup.replace(/<[^>]+>/g, '').trim()
@@ -48,6 +51,9 @@ for (const [file, original] of html) {
   const nested = slugs.has(slug)
   let page = original.replace(/\b(href|src|content)="([^"]+)"/g,(all,key,value)=>{
     if (key === 'content' && !value.startsWith(site+'/')) return all
+    if (key === 'src' && value.split('?')[0] === '/js/jt-consent.js') {
+      return 'src="/js/jt-consent.js?v=' + consentVersion + '"'
+    }
     let dest = link(value)
     if(nested && key !== 'content' && !/^(?:[a-z]+:|\/|#|\?)/i.test(dest)) dest='/'+dest.replace(/^\.\//,'')
     return key+'="'+dest+'"'
