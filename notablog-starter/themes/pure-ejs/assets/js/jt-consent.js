@@ -67,7 +67,7 @@
         <strong id="jt-title">Cookie 偏好設定</strong>
         <p>同意後，我會透過 Google Analytics 了解哪些內容最受關注，並載入使用分析 Cookie 的 Substack 訂閱表單。你可以隨時到「<a href="/privacy-policy">隱私權政策</a>」更改選擇。</p>
       </div>
-      <div class="jt-actions"><button type="button" data-value="no">僅限必要</button><button type="button" data-value="yes">全部接受</button></div>
+      <div class="jt-actions"><button type="button" data-value="yes">接受</button><button type="button" data-value="no">拒絕</button></div>
     </div>`
   const style = document.createElement('style')
   style.textContent = `
@@ -83,6 +83,8 @@
     #jt-consent button{cursor:pointer;min-width:128px;padding:0 14px;min-height:44px;white-space:nowrap;
       border:1px solid #a1b4ce;background:#fff;color:#174c93;border-radius:9px;font:600 15px system-ui}
     #jt-consent button:hover,#jt-consent button:focus-visible{background:#edf5ff;border-color:#2368bb}
+    #jt-consent button[data-value="yes"]{background:#1764b6;border-color:#1764b6;color:#fff}
+    #jt-consent button[data-value="yes"]:hover,#jt-consent button[data-value="yes"]:focus-visible{background:#124f91;border-color:#124f91}
     #jt-settings{background:none;border:0;min-height:44px;padding:6px 0;font:500 16px/1.5 system-ui;color:#185ba9;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
     .jt-subscribe{display:inline-block;background:#1764b6;color:white!important;border-radius:10px;padding:12px 24px;font:600 16px system-ui;text-decoration:none}
     @media(max-width:850px){
@@ -102,7 +104,7 @@
     banner.hidden = !open
     settings.setAttribute('aria-expanded', String(open))
     for (const b of banner.querySelectorAll('button')) {
-      b.textContent = (b.dataset.value === 'yes' ? '全部接受' : '僅限必要') +
+      b.textContent = (b.dataset.value === 'yes' ? '接受' : '拒絕') +
         (b.dataset.value === read() ? ' ✓' : '')
     }
   }
